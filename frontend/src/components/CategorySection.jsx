@@ -1,4 +1,6 @@
 
+import { useRef } from 'react'
+
 import vegetables from '../assets/vegetables.png'
 import fruits from '../assets/fruits.png'
 import grains from '../assets/grains.png'
@@ -30,6 +32,26 @@ const categories = [
 ]
 
 function CategorySection() {
+
+  // Reference to the carousel element
+  const carouselRef = useRef(null)
+
+  // Move carousel left
+  const scrollLeft = () => {
+    carouselRef.current.scrollBy({
+      left: -300,
+      behavior: 'smooth',
+    })
+  }
+
+  // Move carousel right
+  const scrollRight = () => {
+    carouselRef.current.scrollBy({
+      left: 300,
+      behavior: 'smooth',
+    })
+  }
+
   return (
     <section className="category-section">
 
@@ -49,7 +71,32 @@ function CategorySection() {
           </p>
         </div>
 
-        <div className="category-grid">
+        {/* Carousel Controls */}
+        <div className="category-controls">
+
+          <button
+            className="category-arrow"
+            onClick={scrollLeft}
+            aria-label="Previous categories"
+          >
+            &#10094;
+          </button>
+
+          <button
+            className="category-arrow"
+            onClick={scrollRight}
+            aria-label="Next categories"
+          >
+            &#10095;
+          </button>
+
+        </div>
+
+        {/* Category Carousel */}
+        <div
+          className="category-grid"
+          ref={carouselRef}
+        >
 
           {categories.map((category) => (
             <div className="category-card" key={category.name}>

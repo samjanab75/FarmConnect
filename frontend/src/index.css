@@ -24,3 +24,39 @@ body {
   width: 100%;
   min-height: 100vh;
 }
+
+/* FARMCONNECT - TAMIL HERITAGE DESIGN SYSTEM */
+
+:root {
+  --fc-olive: #344b32;
+  --fc-dark-olive: #263923;
+  --fc-leaf: #8b9a64;
+  --fc-sand: #e9ddc4;
+  --fc-cream: #f8f5ed;
+  --fc-terracotta: #b96f45;
+  --fc-text: #343b30;
+  --fc-muted: #77796d;
+  --fc-white: #ffffff;
+
+  --fc-radius: 14px;
+  --fc-shadow: 0 8px 28px rgba(52, 75, 50, 0.09);
+}
+
+/* Global appearance */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--fc-cream);
+  color: var(--fc-text);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: Arial, Helvetica, sans-serif;
+}
